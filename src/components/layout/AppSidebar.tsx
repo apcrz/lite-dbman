@@ -1,26 +1,18 @@
 'use client';
 
-import {
-   Sidebar,
-   SidebarContent,
-   SidebarGroup,
-   SidebarGroupContent,
-   SidebarMenu,
-   SidebarMenuItem,
-   useSidebar,
-} from "@/components/ui/sidebar";
+import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarMenu, SidebarMenuItem, useSidebar } from "@/components/ui/sidebar";
 import { Database, Table } from "lucide-react";
 import Link from "next/link";
+import { useDatabaseStore } from "@/lib/store";
+import { useParams } from "next/navigation";
 
-export const AppSidebar = ({ tables }: { tables: string[] }) => {
+export const AppSidebar = () => {
+   const tables = useDatabaseStore((state) => state.tables);
    const { state } = useSidebar();
    const isCollapsed = state === "collapsed";
 
    return (
-      <Sidebar
-         className={`fixed top-0 left-0 h-screen z-40 ${isCollapsed ? "w-14" : "w-64"} transition-all duration-300`}
-         collapsible="icon"
-      >
+      <Sidebar className={`fixed top-0 left-0 h-screen z-40 ${isCollapsed ? "w-14" : "w-64"} transition-all duration-300`} collapsible="icon">
          <SidebarContent>
             <div className="p-2 pt-4 border-b border-sidebar-border">
                {isCollapsed ? (
@@ -52,7 +44,7 @@ export const AppSidebar = ({ tables }: { tables: string[] }) => {
                         ))
                      ) : (
                         <SidebarMenuItem className="flex items-center gap-2 text-muted-foreground">
-                           Selecione um database ou crie uma nova conexão
+                        Selecione um database ou crie uma nova conexão
                         </SidebarMenuItem>
                      )}
                   </SidebarMenu>

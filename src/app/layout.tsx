@@ -37,10 +37,10 @@ export default function RootLayout({
           <div className="flex flex-col h-screen">
             <div className="flex flex-1">
               <SidebarProvider>
-                <AppSidebar tables={[]} />
-                <div className="flex flex-col flex-1 pl-64">
+                <AppSidebar />
+                <div className="flex flex-col flex-1">
                   <AppTopbar />
-                  <main className="flex-1 p-4 pt-20">
+                  <main className="flex-1 p-4">
                     {children}
                   </main>
                 </div>

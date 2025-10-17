@@ -5,12 +5,10 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
-import { usePathname } from "next/navigation";
 
 export function AppTopbar() {
    const { theme, setTheme } = useTheme();
    const [mounted, setMounted] = useState(false);
-   const pathname = usePathname();
 
    useEffect(() => {
       setMounted(true);
@@ -23,7 +21,7 @@ export function AppTopbar() {
          : Sun;
 
    return (
-      <header className="w-full h-14 border-b-0 flex items-center justify-between px-4 bg-background fixed top-0 left-0 z-50">
+      <header className="h-14 border-b-0 flex items-center justify-between px-4 bg-background">
          <div className="flex items-center gap-2">
             <SidebarTrigger />
          </div>

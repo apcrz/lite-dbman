@@ -2,15 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { AppSidebar } from "@/components/layout/AppSidebar";
-import { SidebarProvider } from "@/components/ui/sidebar";
 import { getConfigById } from "@/lib/db";
+import { useDatabaseStore } from "@/lib/store";
 
 export default function TablesPage() {
    const { id } = useParams();
-   const [tables, setTables] = useState<string[]>([]);
    const [connection, setConnection] = useState<any>(null);
-   const router = useRouter();
+   const { setTables } = useDatabaseStore();
 
    useEffect(() => {
       const fetchConnection = async () => {

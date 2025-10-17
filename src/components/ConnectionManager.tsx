@@ -35,7 +35,7 @@ export default function ConnectionManager() {
    const [form, setForm] = useState<ConnectionConfig>({
       name: "",
       host: "",
-      port: 3306,
+      port: 0,
       user: "",
       password: "",
       database: "",
@@ -68,7 +68,7 @@ export default function ConnectionManager() {
       setForm({
          name: "",
          host: "",
-         port: 3306,
+         port: 0,
          user: "",
          password: "",
          database: "",
